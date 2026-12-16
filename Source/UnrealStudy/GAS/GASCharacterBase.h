@@ -9,6 +9,8 @@
 
 class UAbilitySystemComponent;
 class UGASAttributeSetBase;
+class UGameplayEffect;
+class UGameplayAbility;
 
 UCLASS()
 class UNREALSTUDY_API AGASCharacterBase : public ACharacter, public IAbilitySystemInterface
@@ -28,5 +30,17 @@ protected:
 
 	UPROPERTY()
 	TObjectPtr<UGASAttributeSetBase> AttributeSet;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "GAS|Attributes")
+	TSubclassOf<UGameplayEffect> DefaultAttributesEffect;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "GAS|Abilities")
+	TArray<TSubclassOf<UGameplayAbility>> StartupAbilities;
+
+protected:
+	void InitializeAttributes();
+
+	void GiveStartupAbilities();
+
 
 };

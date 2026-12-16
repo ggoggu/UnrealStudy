@@ -9,6 +9,9 @@
 /**
  * 
  */
+
+class UInputAction;
+
 UCLASS()
 class UNREALSTUDY_API AGASPlayerCharacter : public AGASCharacterBase
 {
@@ -17,6 +20,13 @@ class UNREALSTUDY_API AGASPlayerCharacter : public AGASCharacterBase
 public:
 	virtual void PossessedBy(AController* NewController) override;
 	virtual void OnRep_PlayerState() override;
+	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+
+protected:
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
+	TObjectPtr<UInputAction> AttackAction;
+
+	void OnAttackInputPressed();
 
 private:
 	void InitAbilityActorInfo();

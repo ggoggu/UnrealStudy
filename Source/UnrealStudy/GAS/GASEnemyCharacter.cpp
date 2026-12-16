@@ -21,5 +21,6 @@ void AGASEnemyCharacter::BeginPlay()
 	if (AbilitySystemComponent)
 	{
 		AbilitySystemComponent->InitAbilityActorInfo(this, this);
+		InitializeAttributes();
 	}
 }
